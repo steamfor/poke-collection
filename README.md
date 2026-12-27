@@ -67,7 +67,7 @@ Release APKs are signed with a persistent upload key so Android accepts future u
 
 4. Run **Actions → Build Android APK → Run workflow** on `main`. Download the `PokeCollection-release-apk` artifact.
 
-Pull requests build an unsigned-purpose debug APK for CI validation only. APKs intended for installation and updates must come from a successful release build and use the persistent signing key above.
+Pull requests build a debug-signed APK for CI validation only; its debug certificate is not stable and it must not be used for distribution. APKs intended for installation and updates must come from a successful release build and use the persistent signing key above.
 
 ---
 
