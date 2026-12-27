@@ -20,14 +20,14 @@
 
 /* Android/iOS safe areas: keep content clear of system bars and display cutouts. */
 :root {
-  --app-safe-top: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
-  --app-safe-right: var(--safe-area-inset-right, env(safe-area-inset-right, 0px));
-  --app-safe-bottom: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
-  --app-safe-left: var(--safe-area-inset-left, env(safe-area-inset-left, 0px));
+  /* Capacitor injects --safe-area-inset-* on Android; env() covers iOS/newer WebViews. */
+  --app-safe-top: max(var(--safe-area-inset-top, 0px), env(safe-area-inset-top, 0px));
+  --app-safe-right: max(var(--safe-area-inset-right, 0px), env(safe-area-inset-right, 0px));
+  --app-safe-bottom: max(var(--safe-area-inset-bottom, 0px), env(safe-area-inset-bottom, 0px));
+  --app-safe-left: max(var(--safe-area-inset-left, 0px), env(safe-area-inset-left, 0px));
 }
 
 body {
-  padding-top: var(--app-safe-top);
   padding-right: var(--app-safe-right);
   padding-bottom: var(--app-safe-bottom);
   padding-left: var(--app-safe-left);
@@ -62,8 +62,12 @@ body {
 
 /* Wrapper to keep header+set-nav sticky together */
 .sticky-nav {
+  /* Keep the safe-area spacer inside the sticky layer so it stays opaque
+     beneath Android's translucent status bar while the page scrolls. */
   position: sticky;
-  top: var(--app-safe-top);
+  top: 0;
+  padding-top: var(--app-safe-top);
+  background: var(--bg);
   z-index: 99;
 }
 
@@ -1508,7 +1512,7 @@ body {
   justify-content: space-between;
   gap: 12px;
   position: sticky;
-  top: 0;
+  top: var(--app-safe-top);
   z-index: 50;
 }
 
